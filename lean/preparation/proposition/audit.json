@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degenerate algebras and the zero-dimensional case are included. There are no restrictions on characteristic, annihilator, perfection or connectivity. Lean uses closed universe-zero type binders.",
+      "clause": "field-dimension-degeneracy",
+      "conclusion": "The two balances concern the very same multiplication on the very same vector space.",
+      "definitions": "Field, AddCommGroup, Module and FiniteDimensional give the field and vector space. The curried pair of linear maps gives the bilinear multiplication.",
+      "dependencies": "The frozen target imports only Mathlib. The fixed TrureTuring declaration is used by a separate compiled disproof adapter.",
+      "hypotheses": "The multiplication admits a natural basis. Commutativity follows from the mixed-product condition on a basis.",
+      "nonvacuity": "The finite-dimensional rational witness with a nonzero annihilator is within these binders.",
+      "quantifiers": "For every field, finite-dimensional vector space over that field, and evolution multiplication on that space.",
+      "scope_and_credit": "Kaygorodov, Martín González and Viruel, arXiv:2610.22248v1, §1.1 p. 3 and Q27 final question p. 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Basis-vector squares may vanish. A finite-dimensional module only has finite basis cardinality.",
+      "clause": "evolution-algebra-and-natural-basis",
+      "conclusion": "The predicate supplies exactly the type of algebra considered in the question.",
+      "definitions": "Module.Basis represents a vector-space basis. Bilinearity and the off-diagonal zeros imply commutativity by expansion in that basis.",
+      "dependencies": "The frozen target imports only Mathlib. The fixed TrureTuring declaration is used by a separate compiled disproof adapter.",
+      "hypotheses": "Evolution multiplication is the same bilinear operation used by both compared bases.",
+      "nonvacuity": "The standard basis of the four-dimensional witness has zero mixed products.",
+      "quantifiers": "There exists a basis and its mixed products vanish for every pair of distinct indices.",
+      "scope_and_credit": "Natural basis and commutative evolution multiplication are defined in §1.1 of the survey, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero square produces a sink. Diagonal and opposing arrows are permitted.",
+      "clause": "square-coordinate-arrow",
+      "conclusion": "The adjacency relation is the directed graph Γ(A,B) of §1.1.",
+      "definitions": "B.repr extracts the j-th coordinate of the square of B i.",
+      "dependencies": "The frozen target imports only Mathlib. The fixed TrureTuring declaration is used by a separate compiled disproof adapter.",
+      "hypotheses": "An arrow is present precisely for a nonzero coordinate in the square's row.",
+      "nonvacuity": "The witness square b² has a nonzero a-coordinate and a nonzero u-coordinate.",
+      "quantifiers": "For every pair of basis indices i and j.",
+      "scope_and_credit": "Kaygorodov, Martín González and Viruel, §1.1, p. 3, with their row indexing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A length-zero path has no arrow data. Antiparallel arrows are distinct choices even for the same vertex sequence. Repetition is permitted.",
+      "clause": "actual-arrows",
+      "conclusion": "The step's chosen arrow is retained in the path data.",
+      "definitions": "Fin (n+1) indexes vertices, Fin n indexes chosen ordered pairs, and castSucc/succ select adjacent vertices.",
+      "dependencies": "The frozen target imports only Mathlib. The fixed TrureTuring declaration is used by a separate compiled disproof adapter.",
+      "hypotheses": "Each ordered pair is an actual graph arrow and matches the adjacent vertices in one of the two directions.",
+      "nonvacuity": "The witness has both a→b and b→a. The path a,b,a can choose those two actual arrows successively.",
+      "quantifiers": "For every natural length n and every position among its n steps.",
+      "scope_and_credit": "Alshatnawi, Costoya and Viruel, arXiv:2607.15154v1, Definitions 2.1 and 2.2, p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero, backtracking, repeated vertices and repeated arrows are all covered.",
+      "clause": "closed-path",
+      "conclusion": "Each such cycle enters the gcd set.",
+      "definitions": "The endpoints are vertex 0 and vertex (Fin.last n).",
+      "dependencies": "The frozen target imports only Mathlib. The fixed TrureTuring declaration is used by a separate compiled disproof adapter.",
+      "hypotheses": "The path needs equal endpoints.",
+      "nonvacuity": "a→b→a is a cycle of the first witness graph, with vertices a,b,a.",
+      "quantifiers": "Every finite path satisfying the endpoint equality is a cycle.",
+      "scope_and_credit": "Alshatnawi, Costoya and Viruel, Definition 2.2, p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The displayed source formula puts a loop in both sets, giving net zero. An all-backward traversal can have negative balance.",
+      "clause": "signed-cardinality",
+      "conclusion": "The integer is the signed balance of the chosen-arrow path.",
+      "definitions": "The two filtered cardinalities are cast to ℤ before subtraction.",
+      "dependencies": "The frozen target imports only Mathlib. The fixed TrureTuring declaration is used by a separate compiled disproof adapter.",
+      "hypotheses": "A forward match enters the first count and a reverse match enters the second.",
+      "nonvacuity": "The path b→u→z←b has two forward steps and one backward step, giving balance 1.",
+      "quantifiers": "The two counts range independently over every step of the given path.",
+      "scope_and_credit": "Alshatnawi, Costoya and Viruel, Definition 2.2 displayed cardinality formula, p. 4. The counterexample graphs are loop-free.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The generated ideal is zero for the empty set or an all-zero set. Its generator is zero. There is no bound on path length.",
+      "clause": "graph-gcd",
+      "conclusion": "The output is the nonnegative balance of the entire graph.",
+      "definitions": "The ideal in ℤ generated by the absolute balances has a generator whose natural absolute value is their gcd.",
+      "dependencies": "The frozen target imports only Mathlib. The fixed TrureTuring declaration is used by a separate compiled disproof adapter.",
+      "hypotheses": "Cycle membership requires endpoint equality only.",
+      "nonvacuity": "In the old graph a height modulo 2 gives even balances for all cycles and a directed two-cycle gives 2. In the new graph a cycle gives 1.",
+      "quantifiers": "The generating set ranges over every natural length and every closed path of that length.",
+      "scope_and_credit": "Alshatnawi, Costoya and Viruel, Definition 2.4, p. 4. The zero/empty gcd convention is explicit in both frozen languages.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes arbitrary pairs in the degenerate and non-degenerate cases alike.",
+      "clause": "all-natural-bases-equality",
+      "conclusion": "The yes/no question is registered via its affirmative universal equality, whose negation gives a negative answer.",
+      "definitions": "The two mixed-product laws express naturality of B and F. The equality uses the graph-balance definition twice.",
+      "dependencies": "The frozen target imports only Mathlib. The fixed TrureTuring declaration is used by a separate compiled disproof adapter.",
+      "hypotheses": "The same arbitrary evolution multiplication is used for both sets of basis vectors.",
+      "nonvacuity": "The annihilator shear takes (a,b,u,z) to (a+z,b,u,z) and supplies two natural bases of one rational algebra with distinct balances.",
+      "quantifiers": "Every pair of bases of the same finite-dimensional algebra is compared, with independently quantified finite index types.",
+      "scope_and_credit": "Survey Q27's final sentence and source/status paragraph, §2.2.4 p. 24. The nonzero non-degenerate case is credited to Theorem 6.1 of arXiv:2607.15154v1. The loop-free refutation is credited separately to the fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6eed349d3033acf36b36622008b9a0f3ea9babe022ef8c9a429a5725d07d9a2c",
+  "repository": "lean4human/L4H-20261208-020915-C99F-KMVQuestion27GraphBalanceNaturalBasis",
+  "reviewer_operation": "site-review-XooDDTyi-5wtplMFkUSYisfYWdoUZwMtUSy3xse8yN0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last sentence of Question 27, ‘Is the balance independent of the natural basis for arbitrary (possibly degenerate) evolution algebras?’, supplies a complete independent yes/no question. Survey §1.1 supplies the domain and square-support graph, and its reference [1] supplies the actual-arrow signed closed-path gcd. The open-question registration follows the survey's publication status dated 15 October 2026: the source credits non-degenerate invariance and explicitly leaves the degenerate extension open. The two earlier parts of Q27 concern finding invariants and their completeness. The separate reference to Giacomelli Open Problem 3 concerns the Cheeger constant. The checked fixed Lean witness answers the final yes/no question by negating the frozen affirmative equality. Both publication languages retain field generality, degeneracy and the displayed loop and zero-gcd conventions.",
+  "source_digest": "528f5c97220e3eeaf1b901a60688fc141045291e72092d1df8ca68691ec556e9",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "图平衡在非退化演化代数的张量积消去问题中起作用。本问研究它能否推广为任意有限维演化代数的不变量，包含具有非零零化子的代数。"
         }
       },
+      "review": {
+        "boundary_cases": "The path definition admits length zero and arbitrary repetitions. Opposing directed arrows are separate choices. The reference's displayed formula counts a loop in both sets and the ideal generator handles zero balance, including the empty graph. The loop-free counterexample also applies if loops are counted as forward traversals.",
+        "correspondence": {
+          "conclusion": "The graph balances computed from the two natural bases of the same algebra agree.",
+          "correspondence": "The fields, bilinearity, natural bases, row-square directed arrows, closed paths with actual arrow choices, signed integer counting, and all-cycle gcd match the source and its cited definitions. Both publication languages express the same question.",
+          "definitions": "Survey §1.1, p. 3 supplies the field, finite-dimensional convention, natural basis and directed square-support graph. Its reference [1], arXiv:2607.15154v1, Definitions 2.1, 2.2 and 2.4, supplies actual-arrow paths, closed paths, signed balance and the gcd.",
+          "hypotheses": "Finite-dimensional vector space over an arbitrary field, bilinear evolution multiplication, and two natural bases. Nonzero annihilators and all characteristics are allowed.",
+          "reviewer": "site-review-XooDDTyi-5wtplMFkUSYisfYWdoUZwMtUSy3xse8yN0",
+          "scope": "Q27's final yes/no clause is an independent question. Its first two clauses ask to find non-degenerate graph invariants and a complete system in a natural class. Giacomelli's cited Open Problem 3 concerns the Cheeger constant.",
+          "source_statement": "Kaygorodov, Martín González and Viruel, arXiv:2610.22248v1, §2.2.4, p. 24, Question 27's final clause: ‘Is the balance independent of the natural basis for arbitrary (possibly degenerate) evolution algebras?’"
+        },
+        "dependencies": "The target is self-contained over the topic's Mathlib environment. The adapter separately compiles with DegenerateGraphBalanceRefutation.result from TrureTuring 5946c2135a8058501e3e5253290a7f766ae1443c.",
+        "domains": "Lean closes k, V and each finite index type at Type. All small fields and finite-dimensional modules are quantified. A basis can be reindexed by an ordinal type of its finite rank. The rational counterexample inhabits the registered universes.",
+        "evidence": {
+          "audit_sha256": "e5a38bc32afdc36782bc849a3dd4202b3f6a97de0c28f7885228011b4977910a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6eed349d3033acf36b36622008b9a0f3ea9babe022ef8c9a429a5725d07d9a2c"
+        },
+        "nonvacuity": "Over ℚ take a²=b, b²=a+u, u²=z, z²=0 with zero mixed products. The annihilator shear a↦a+z preserves naturality. The old graph has balance 2 and the new graph has balance 1.",
+        "preparer": "site-publication-2c9875ae357a5b584a1184a9ecaffc4d21715e78",
+        "reviewer": "site-review-XooDDTyi-5wtplMFkUSYisfYWdoUZwMtUSy3xse8yN0",
+        "source_sha256": "528f5c97220e3eeaf1b901a60688fc141045291e72092d1df8ca68691ec556e9",
+        "target_digest": "20cc82df352835714af96541d54a727aa7496dd17bc0a074bfc9d03555b23779"
+      },
       "source": {
         "authors": [
           "Ivan Kaygorodov",
@@ -36,7 +60,7 @@
         "revision": "2c9875ae357a5b584a1184a9ecaffc4d21715e78",
         "sha256": "528f5c97220e3eeaf1b901a60688fc141045291e72092d1df8ca68691ec556e9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "20cc82df352835714af96541d54a727aa7496dd17bc0a074bfc9d03555b23779"
     }
   }
