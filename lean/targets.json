@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-020915-C99F-KMVQuestion27GraphBalanceNaturalBasis",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $k$ be any field and $A$ a finite-dimensional evolution algebra over $k$, possibly degenerate. For any natural basis $B=(e_i)_{i\\in I}$, let $\\Gamma(A,B)$ be its directed graph: there is an arrow $i\\to j$ exactly when the coefficient of $e_j$ in $e_i^2$ is nonzero.\n\nFor a directed graph $\\Gamma$, a path of length $n\\geq 0$ consists of vertices $v_0,\\ldots,v_n$ and actual arrows $a_1,\\ldots,a_n$ of $\\Gamma$, where $a_i$ is either $(v_{i-1},v_i)$ or $(v_i,v_{i-1})$. It is a cycle when $v_0=v_n$. Its signed balance and the graph balance are\n$$\nb(\\gamma)=\\#\\{i:a_i=(v_{i-1},v_i)\\}-\\#\\{i:a_i=(v_i,v_{i-1})\\},\\qquad\nb(\\Gamma)=\\gcd\\{|b(\\gamma)|:\\gamma\\text{ a cycle in }\\Gamma\\}.\n$$\nAll finite cycle lengths and repetitions are included. The displayed cardinality formula counts a loop in both sets, and the gcd of all zero values (or the empty set) is zero.\n\nIs it true that for any two natural bases $B,F$ of $A$,\n$$\nb(\\Gamma(A,B))=b(\\Gamma(A,F))?\n$$",
+          "title": "Kaygorodov–Martín González–Viruel Question 27 on natural-basis independence of graph balance",
+          "value": "Graph balance controls tensor-product cancellation for non-degenerate evolution algebras. This question tests whether it extends to an invariant of an arbitrary finite-dimensional evolution algebra, including algebras with nonzero annihilator."
+        },
+        "zh": {
+          "statement": "设 $k$ 为任意域，$A$ 为 $k$ 上的有限维演化代数，允许 $A$ 退化。对任意自然基 $B=(e_i)_{i\\in I}$，定义其有向图 $\\Gamma(A,B)$：当且仅当 $e_i^2$ 在 $B$ 中的 $e_j$ 坐标非零时，存在箭头 $i\\to j$。\n\n有向图 $\\Gamma$ 中长度为 $n\\geq 0$ 的路径由顶点 $v_0,\\ldots,v_n$ 与实际箭头 $a_1,\\ldots,a_n$ 组成，其中 $a_i$ 为 $(v_{i-1},v_i)$ 或 $(v_i,v_{i-1})$。当 $v_0=v_n$ 时称其为闭路径（可重复顶点或箭头）。路径的有符号平衡及图的平衡分别为\n$$\nb(\\gamma)=\\#\\{i:a_i=(v_{i-1},v_i)\\}-\\#\\{i:a_i=(v_i,v_{i-1})\\},\\qquad\nb(\\Gamma)=\\gcd\\{|b(\\gamma)|:\\gamma\\text{ 为 }\\Gamma\\text{ 中的闭路径}\\}.\n$$\n遍历所有有限长度的闭路径，允许重复。按上述原文计数公式，自环同时计入两个集合。全零值（或空集）的最大公因数约定为零。\n\n问：对 $A$ 的任意两组自然基 $B,F$，是否恒有\n$$\nb(\\Gamma(A,B))=b(\\Gamma(A,F))?\n$$",
+          "title": "Kaygorodov、Martín González 与 Viruel 第 27 问（含退化演化代数的图平衡自然基无关性）",
+          "value": "图平衡在非退化演化代数的张量积消去问题中起作用。本问研究它能否推广为任意有限维演化代数的不变量，包含具有非零零化子的代数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "arXiv:2610.22248v1, §2.2.4, Question 27, final yes/no clause, p. 24. §1.1, p. 3; arXiv:2607.15154v1, Definitions 2.1, 2.2, 2.4.",
+        "path": "README.md",
+        "prior_credit": "Alshatnawi, Costoya and Viruel (arXiv:2607.15154v1, Theorem 6.1) proved invariance for nonzero non-degenerate finite-dimensional evolution algebras. The survey cites this and records the degenerate case as open. TrureTuring's DegenerateGraphBalanceRefutation.result at 5946c2135a8058501e3e5253290a7f766ae1443c refutes the universal balance assertion by a four-dimensional rational algebra. The two preceding graph-invariant questions in Question 27 are independent outstanding tasks in this settlement.",
+        "revision": "2c9875ae357a5b584a1184a9ecaffc4d21715e78",
+        "sha256": "528f5c97220e3eeaf1b901a60688fc141045291e72092d1df8ca68691ec556e9"
+      },
+      "state": "preparing",
+      "target_digest": "20cc82df352835714af96541d54a727aa7496dd17bc0a074bfc9d03555b23779"
+    }
+  }
 }
