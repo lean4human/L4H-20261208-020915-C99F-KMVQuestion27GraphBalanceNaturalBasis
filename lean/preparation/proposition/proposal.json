@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ be any field and $A$ a finite-dimensional evolution algebra over $k$, possibly degenerate.",
+      "id": "field-dimension-degeneracy",
+      "lean_fragment": "  ∀ (k : Type) [Field k] (V : Type) [AddCommGroup V] [Module k V]\n    [FiniteDimensional k V] (μ : V →ₗ[k] V →ₗ[k] V),\n    KMV27.IsEvolutionAlgebra μ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a natural basis consists of basis vectors satisfying $e_i e_j=0$ whenever $i\\ne j$.",
+      "id": "evolution-algebra-and-natural-basis",
+      "lean_fragment": "def KMV27.IsEvolutionAlgebra {k V : Type} [Field k] [AddCommGroup V] [Module k V]\n    (μ : V →ₗ[k] V →ₗ[k] V) : Prop :=\n  (∀ x y, μ x y = μ y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι k V), ∀ i j, i ≠ j → μ (b i) (b j) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is an arrow $i\\to j$ exactly when the coefficient of $e_j$ in $e_i^2$ is nonzero.",
+      "id": "square-coordinate-arrow",
+      "lean_fragment": "def KMV27.associatedGraph {k V ι : Type} [Field k] [AddCommGroup V] [Module k V]\n    (μ : V →ₗ[k] V →ₗ[k] V) (B : Module.Basis ι k V) : Digraph ι where\n  Adj i j := B.repr (μ (B i) (B i)) j ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "vertices $v_0,\\ldots,v_n$ and actual arrows $a_1,\\ldots,a_n$ of $\\Gamma$, where $a_i$ is either $(v_{i-1},v_i)$ or $(v_i,v_{i-1})$.",
+      "id": "actual-arrows",
+      "lean_fragment": "structure KMV27.Path {V : Type} (Γ : Digraph V) (n : ℕ) where\n  vertex : Fin (n + 1) → V\n  edge : Fin n → V × V\n  isEdge : ∀ i : Fin n, Γ.Adj (edge i).1 (edge i).2\n  traverses : ∀ i : Fin n,\n    edge i = (vertex i.castSucc, vertex i.succ) ∨\n      edge i = (vertex i.succ, vertex i.castSucc)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is a cycle when $v_0=v_n$.",
+      "id": "closed-path",
+      "lean_fragment": "def KMV27.IsCycle {V : Type} {Γ : Digraph V} {n : ℕ} (p : KMV27.Path Γ n) : Prop :=\n  p.vertex 0 = p.vertex (Fin.last n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b(\\gamma)=\\#\\{i:a_i=(v_{i-1},v_i)\\}-\\#\\{i:a_i=(v_i,v_{i-1})\\}",
+      "id": "signed-cardinality",
+      "lean_fragment": "noncomputable def KMV27.pathBalance {V : Type} {Γ : Digraph V} {n : ℕ}\n    (p : KMV27.Path Γ n) : ℤ := by\n  classical\n  exact\n    ((Finset.univ.filter fun i : Fin n =>\n      p.edge i = (p.vertex i.castSucc, p.vertex i.succ)).card : ℤ) -\n    ((Finset.univ.filter fun i : Fin n =>\n      p.edge i = (p.vertex i.succ, p.vertex i.castSucc)).card : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b(\\Gamma)=\\gcd\\{|b(\\gamma)|:\\gamma\\text{ a cycle in }\\Gamma\\}",
+      "id": "graph-gcd",
+      "lean_fragment": "noncomputable def KMV27.graphBalance {V : Type} (Γ : Digraph V) : ℕ :=\n  (Submodule.IsPrincipal.generator\n    (Ideal.span {z : ℤ | ∃ (n : ℕ) (p : KMV27.Path Γ n),\n      KMV27.IsCycle p ∧ z = ((KMV27.pathBalance p).natAbs : ℤ)})).natAbs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for any two natural bases $B,F$ of $A$,",
+      "id": "all-natural-bases-equality",
+      "lean_fragment": "      ∀ (ι κ : Type) [Fintype ι] [Fintype κ]\n        (B : Module.Basis ι k V) (F : Module.Basis κ k V),\n        (∀ i j : ι, i ≠ j → μ (B i) (B j) = 0) →\n        (∀ i j : κ, i ≠ j → μ (F i) (F j) = 0) →\n        KMV27.graphBalance (KMV27.associatedGraph μ B) =\n          KMV27.graphBalance (KMV27.associatedGraph μ F)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2c9875ae357a5b584a1184a9ecaffc4d21715e78",
+  "reading": {
+    "en": {
+      "contribution": "The proposition records basis independence for arbitrary finite-dimensional evolution algebras over fields, with balance calculated from every finite signed closed path using the actual chosen arrows.",
+      "credit": "Ivan Kaygorodov, Cándido Martín González and Antonio Viruel pose this question in arXiv:2610.22248v1. Idrees Alshatnawi, Cristina Costoya and Antonio Viruel give the graph definitions and address nonzero non-degenerate algebras in arXiv:2607.15154v1. The separately cited fixed TrureTuring theorem uses a four-dimensional rational algebra to refute the universal claim.",
+      "motivation": "Graph balance helps describe tensor-product cancellation for non-degenerate evolution algebras. The question asks whether graph balance is intrinsic when the algebra can have a nonzero annihilator.",
+      "statement": "Let $k$ be any field and $A$ a finite-dimensional evolution algebra over $k$, possibly degenerate. For any natural basis $B=(e_i)_{i\\in I}$, let $\\Gamma(A,B)$ be its directed graph: there is an arrow $i\\to j$ exactly when the coefficient of $e_j$ in $e_i^2$ is nonzero.\n\nFor a directed graph $\\Gamma$, a path of length $n\\geq 0$ consists of vertices $v_0,\\ldots,v_n$ and actual arrows $a_1,\\ldots,a_n$ of $\\Gamma$, where $a_i$ is either $(v_{i-1},v_i)$ or $(v_i,v_{i-1})$. It is a cycle when $v_0=v_n$. Its signed balance and the graph balance are\n$$\nb(\\gamma)=\\#\\{i:a_i=(v_{i-1},v_i)\\}-\\#\\{i:a_i=(v_i,v_{i-1})\\},\\qquad\nb(\\Gamma)=\\gcd\\{|b(\\gamma)|:\\gamma\\text{ a cycle in }\\Gamma\\}.\n$$\nAll finite cycle lengths and repetitions are included. The displayed cardinality formula counts a loop in both sets, and the gcd of all zero values (or the empty set) is zero.\n\nIs it true that for any two natural bases $B,F$ of $A$,\n$$\nb(\\Gamma(A,B))=b(\\Gamma(A,F))?\n$$",
+      "title": "Kaygorodov–Martín González–Viruel Question 27 on natural-basis independence of graph balance"
+    },
+    "zh": {
+      "contribution": "该命题记录任意域上有限维演化代数的自然基无关性断言。图平衡按每一步选取的实际箭头计算所有有限带符号闭路径的平衡。",
+      "credit": "Ivan Kaygorodov、Cándido Martín González 和 Antonio Viruel 在 arXiv:2610.22248v1 提出本问。Idrees Alshatnawi、Cristina Costoya 和 Antonio Viruel 在 arXiv:2607.15154v1 给出图平衡定义，并处理非零非退化代数。另引固定版本的 TrureTuring 定理，以四维有理演化代数否证此全称断言。",
+      "motivation": "图平衡用于研究非退化演化代数的张量积消去。本问考察零化子可以非零时，图平衡是否仍由代数本身决定。",
+      "statement": "设 $k$ 为任意域，$A$ 为 $k$ 上的有限维演化代数，允许 $A$ 退化。对任意自然基 $B=(e_i)_{i\\in I}$，定义其有向图 $\\Gamma(A,B)$：当且仅当 $e_i^2$ 在 $B$ 中的 $e_j$ 坐标非零时，存在箭头 $i\\to j$。\n\n有向图 $\\Gamma$ 中长度为 $n\\geq 0$ 的路径由顶点 $v_0,\\ldots,v_n$ 与实际箭头 $a_1,\\ldots,a_n$ 组成，其中 $a_i$ 为 $(v_{i-1},v_i)$ 或 $(v_i,v_{i-1})$。当 $v_0=v_n$ 时称其为闭路径（可重复顶点或箭头）。路径的有符号平衡及图的平衡分别为\n$$\nb(\\gamma)=\\#\\{i:a_i=(v_{i-1},v_i)\\}-\\#\\{i:a_i=(v_i,v_{i-1})\\},\\qquad\nb(\\Gamma)=\\gcd\\{|b(\\gamma)|:\\gamma\\text{ 为 }\\Gamma\\text{ 中的闭路径}\\}.\n$$\n遍历所有有限长度的闭路径，允许重复。按上述原文计数公式，自环同时计入两个集合。全零值（或空集）的最大公因数约定为零。\n\n问：对 $A$ 的任意两组自然基 $B,F$，是否恒有\n$$\nb(\\Gamma(A,B))=b(\\Gamma(A,F))?\n$$",
+      "title": "Kaygorodov、Martín González 与 Viruel 第 27 问（含退化演化代数的图平衡自然基无关性）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-020915-C99F-KMVQuestion27GraphBalanceNaturalBasis",
+  "review_scope": {
+    "boundary_cases": "The path definition admits length zero and arbitrary repetitions. Opposing directed arrows are separate choices. The reference's displayed formula counts a loop in both sets and the ideal generator handles zero balance, including the empty graph. The loop-free counterexample also applies if loops are counted as forward traversals.",
+    "correspondence": {
+      "conclusion": "The graph balances computed from the two natural bases of the same algebra agree.",
+      "correspondence": "The fields, bilinearity, natural bases, row-square directed arrows, closed paths with actual arrow choices, signed integer counting, and all-cycle gcd match the source and its cited definitions. Both publication languages express the same question.",
+      "definitions": "Survey §1.1, p. 3 supplies the field, finite-dimensional convention, natural basis and directed square-support graph. Its reference [1], arXiv:2607.15154v1, Definitions 2.1, 2.2 and 2.4, supplies actual-arrow paths, closed paths, signed balance and the gcd.",
+      "hypotheses": "Finite-dimensional vector space over an arbitrary field, bilinear evolution multiplication, and two natural bases. Nonzero annihilators and all characteristics are allowed.",
+      "reviewer": "site-review-XooDDTyi-5wtplMFkUSYisfYWdoUZwMtUSy3xse8yN0",
+      "scope": "Q27's final yes/no clause is an independent question. Its first two clauses ask to find non-degenerate graph invariants and a complete system in a natural class. Giacomelli's cited Open Problem 3 concerns the Cheeger constant.",
+      "source_statement": "Kaygorodov, Martín González and Viruel, arXiv:2610.22248v1, §2.2.4, p. 24, Question 27's final clause: ‘Is the balance independent of the natural basis for arbitrary (possibly degenerate) evolution algebras?’"
+    },
+    "dependencies": "The target is self-contained over the topic's Mathlib environment. The adapter separately compiles with DegenerateGraphBalanceRefutation.result from TrureTuring 5946c2135a8058501e3e5253290a7f766ae1443c.",
+    "domains": "Lean closes k, V and each finite index type at Type. All small fields and finite-dimensional modules are quantified. A basis can be reindexed by an ordinal type of its finite rank. The rational counterexample inhabits the registered universes.",
+    "nonvacuity": "Over ℚ take a²=b, b²=a+u, u²=z, z²=0 with zero mixed products. The annihilator shear a↦a+z preserves naturality. The old graph has balance 2 and the new graph has balance 1.",
+    "preparer": "site-publication-2c9875ae357a5b584a1184a9ecaffc4d21715e78",
+    "reviewer": "site-review-XooDDTyi-5wtplMFkUSYisfYWdoUZwMtUSy3xse8yN0",
+    "source_sha256": "528f5c97220e3eeaf1b901a60688fc141045291e72092d1df8ca68691ec556e9",
+    "target_digest": "20cc82df352835714af96541d54a727aa7496dd17bc0a074bfc9d03555b23779"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Kaygorodov",
+      "Cándido Martín González",
+      "Antonio Viruel"
+    ],
+    "locator": "arXiv:2610.22248v1, §2.2.4, Question 27, final yes/no clause, p. 24. §1.1, p. 3; arXiv:2607.15154v1, Definitions 2.1, 2.2, 2.4.",
+    "path": "README.md",
+    "prior_credit": "Alshatnawi, Costoya and Viruel (arXiv:2607.15154v1, Theorem 6.1) proved invariance for nonzero non-degenerate finite-dimensional evolution algebras. The survey cites this and records the degenerate case as open. TrureTuring's DegenerateGraphBalanceRefutation.result at 5946c2135a8058501e3e5253290a7f766ae1443c refutes the universal balance assertion by a four-dimensional rational algebra. The two preceding graph-invariant questions in Question 27 are independent outstanding tasks in this settlement.",
+    "revision": "2c9875ae357a5b584a1184a9ecaffc4d21715e78",
+    "sha256": "528f5c97220e3eeaf1b901a60688fc141045291e72092d1df8ca68691ec556e9"
+  },
+  "source_digest": "528f5c97220e3eeaf1b901a60688fc141045291e72092d1df8ca68691ec556e9",
+  "sources": {
+    "README.md": {
+      "sha256": "528f5c97220e3eeaf1b901a60688fc141045291e72092d1df8ca68691ec556e9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Transvection.Basic\nimport Mathlib.Algebra.Lie.Semisimple.Basic\nimport Mathlib.LinearAlgebra.Trace\nimport Mathlib.Combinatorics.Digraph.Basic\n\n/-- A commutative bilinear algebra admitting a natural basis. -/\ndef KMV27.IsEvolutionAlgebra {k V : Type} [Field k] [AddCommGroup V] [Module k V]\n    (μ : V →ₗ[k] V →ₗ[k] V) : Prop :=\n  (∀ x y, μ x y = μ y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι k V), ∀ i j, i ≠ j → μ (b i) (b j) = 0\n\n/-- The arrow i → j is present precisely when the j-th coordinate of the square of B i is nonzero. -/\ndef KMV27.associatedGraph {k V ι : Type} [Field k] [AddCommGroup V] [Module k V]\n    (μ : V →ₗ[k] V →ₗ[k] V) (B : Module.Basis ι k V) : Digraph ι where\n  Adj i j := B.repr (μ (B i) (B i)) j ≠ 0\n\n/-- A path records actual directed arrows, each traversed forwards or backwards. -/\nstructure KMV27.Path {V : Type} (Γ : Digraph V) (n : ℕ) where\n  vertex : Fin (n + 1) → V\n  edge : Fin n → V × V\n  isEdge : ∀ i : Fin n, Γ.Adj (edge i).1 (edge i).2\n  traverses : ∀ i : Fin n,\n    edge i = (vertex i.castSucc, vertex i.succ) ∨\n      edge i = (vertex i.succ, vertex i.castSucc)\n\n/-- A cycle is any finite closed path. -/\ndef KMV27.IsCycle {V : Type} {Γ : Digraph V} {n : ℕ} (p : KMV27.Path Γ n) : Prop :=\n  p.vertex 0 = p.vertex (Fin.last n)\n\n/-- The difference of forward and backward traversal counts. -/\nnoncomputable def KMV27.pathBalance {V : Type} {Γ : Digraph V} {n : ℕ}\n    (p : KMV27.Path Γ n) : ℤ := by\n  classical\n  exact\n    ((Finset.univ.filter fun i : Fin n =>\n      p.edge i = (p.vertex i.castSucc, p.vertex i.succ)).card : ℤ) -\n    ((Finset.univ.filter fun i : Fin n =>\n      p.edge i = (p.vertex i.succ, p.vertex i.castSucc)).card : ℤ)\n\n/-- The gcd of the absolute values of all cycle balances, expressed by a generator\nof the ideal that they generate in the integers. -/\nnoncomputable def KMV27.graphBalance {V : Type} (Γ : Digraph V) : ℕ :=\n  (Submodule.IsPrincipal.generator\n    (Ideal.span {z : ℤ | ∃ (n : ℕ) (p : KMV27.Path Γ n),\n      KMV27.IsCycle p ∧ z = ((KMV27.pathBalance p).natAbs : ℤ)})).natAbs\n\n/-- Kaygorodov, Martín González and Viruel, Question 27 (final balance question). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : Type) [Field k] (V : Type) [AddCommGroup V] [Module k V]\n    [FiniteDimensional k V] (μ : V →ₗ[k] V →ₗ[k] V),\n    KMV27.IsEvolutionAlgebra μ →\n      ∀ (ι κ : Type) [Fintype ι] [Fintype κ]\n        (B : Module.Basis ι k V) (F : Module.Basis κ k V),\n        (∀ i j : ι, i ≠ j → μ (B i) (B j) = 0) →\n        (∀ i j : κ, i ≠ j → μ (F i) (F j) = 0) →\n        KMV27.graphBalance (KMV27.associatedGraph μ B) =\n          KMV27.graphBalance (KMV27.associatedGraph μ F)\n",
+    "state": "preparing",
+    "target_digest": "20cc82df352835714af96541d54a727aa7496dd17bc0a074bfc9d03555b23779"
+  },
+  "target_id": "proposition"
+}
